@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sudoku</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=202612221800">
 </head>
 <body>
 
@@ -16,8 +15,15 @@
         <!-- 数独の盤面 -->
         <div id="game-board"></div>
 
+        <!-- 正解数 -->
+        <p id="status" aria-live="polite">正解：0 / 81 マス</p>
+
         <!-- メモ切り替え -->
-        <button id="memo-toggle" onclick="toggleMemoMode()">
+        <button
+            id="memo-toggle"
+            type="button"
+            onclick="toggleMemoMode()"
+        >
             メモ：OFF
         </button>
 
@@ -32,18 +38,18 @@
 
         <!-- 数字入力ボタン -->
         <div id="number-pad">
-            <button onclick="inputNumber(1)">1</button>
-            <button onclick="inputNumber(2)">2</button>
-            <button onclick="inputNumber(3)">3</button>
-            <button onclick="inputNumber(4)">4</button>
-            <button onclick="inputNumber(5)">5</button>
-            <button onclick="inputNumber(6)">6</button>
-            <button onclick="inputNumber(7)">7</button>
-            <button onclick="inputNumber(8)">8</button>
-            <button onclick="inputNumber(9)">9</button>
+            <button type="button" onclick="inputNumber(1)">1</button>
+            <button type="button" onclick="inputNumber(2)">2</button>
+            <button type="button" onclick="inputNumber(3)">3</button>
+            <button type="button" onclick="inputNumber(4)">4</button>
+            <button type="button" onclick="inputNumber(5)">5</button>
+            <button type="button" onclick="inputNumber(6)">6</button>
+            <button type="button" onclick="inputNumber(7)">7</button>
+            <button type="button" onclick="inputNumber(8)">8</button>
+            <button type="button" onclick="inputNumber(9)">9</button>
         </div>
     </main>
 
-    <script src="script.js?v=202612221530"></script>
+    <script src="script.js?v=202612221800"></script>
 </body>
 </html>
