@@ -317,6 +317,14 @@ function renderCell(index) {
 
     const cell = cellElements[index];
 
+    // 初期数字と自分で入力した数字を区別する
+    cell.classList.toggle("given", fixedCells[index]);
+
+    cell.classList.toggle(
+        "user-entry",
+        !fixedCells[index] && cellValues[index] !== ""
+    );
+
     cell.querySelector(".value-area").textContent =
         cellValues[index];
 
