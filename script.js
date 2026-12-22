@@ -14,6 +14,14 @@ const cellValues = Array(81).fill("");
 const cellElements = [];
 
 // =====================================
+// 色の設定
+// =====================================
+
+const COLOR_SELECTED = "#dbeafe";
+const COLOR_HIGHLIGHT = "#fff0bd";
+const COLOR_NORMAL = "#ffffff";
+
+// =====================================
 // 盤面の生成
 // =====================================
 
@@ -84,15 +92,33 @@ function updateHighlights() {
         cell.classList.remove("selected");
         cell.classList.remove("number-highlight");
 
-        if (i === selectedCell) {
+        const isSelected = i === selectedCell;
+
+        const isHighlighted =
+            highlightedNumber !== null &&
+            cellValues[i] === highlightedNumber;
+
+        if (isSelected) {
             cell.classList.add("selected");
         }
 
-        if (
-            highlightedNumber !== null &&
-            cellValues[i] === highlightedNumber
-        ) {
+        if (isHighlighted) {
             cell.classList.add("number-highlight");
+        }
+
+        // 数字のハイライトを最優先する
+
+        if (isHighlighted) {
+
+            cell.style.backgroundColor = COLOR_HIGHLIGHT;
+
+        } else if (isSelected) {
+
+            cell.style.backgroundColor = COLOR_SELECTED;
+
+        } else {
+
+            cell.style.backgroundColor = COLOR_NORMAL;
         }
     }
 }
