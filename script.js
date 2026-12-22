@@ -1,8 +1,8 @@
-
 const board = document.getElementById("game-board");
 
 let selectedCell = null;
 let memoMode = false;
+let highlightedNumber = null;
 
 const cellNotes = Array.from(
     { length: 81 },
