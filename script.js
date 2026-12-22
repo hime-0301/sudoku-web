@@ -72,6 +72,30 @@ function selectCell(index) {
 }
 
 // =====================================
+// ハイライトの更新
+// =====================================
+
+function updateHighlights() {
+
+    cellElements.forEach((cell, index) => {
+
+        cell.classList.remove("selected");
+        cell.classList.remove("number-highlight");
+
+        if (index === selectedCell) {
+            cell.classList.add("selected");
+        }
+
+        if (
+            highlightedNumber !== null &&
+            cellValues[index] === highlightedNumber
+        ) {
+            cell.classList.add("number-highlight");
+        }
+    });
+}
+
+// =====================================
 // メモモード
 // =====================================
 
@@ -119,6 +143,10 @@ function inputNumber(number) {
         cellNotes[selectedCell].clear();
 
         renderCell(selectedCell);
+
+        highlightedNumber = number;
+
+        updateHighlights();
     }
 }
 
