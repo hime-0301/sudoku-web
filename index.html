@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -12,18 +13,26 @@
     <p>数独 Web版</p>
 
     <main>
+        <!-- 数独の盤面 -->
         <div id="game-board"></div>
+
+        <!-- メモ切り替え -->
+        <button id="memo-toggle" onclick="toggleMemoMode()">
+            メモ：OFF
+        </button>
+
+        <!-- 数字入力ボタン -->
         <div id="number-pad">
-    <button onclick="inputNumber(1)">1</button>
-    <button onclick="inputNumber(2)">2</button>
-    <button onclick="inputNumber(3)">3</button>
-    <button onclick="inputNumber(4)">4</button>
-    <button onclick="inputNumber(5)">5</button>
-    <button onclick="inputNumber(6)">6</button>
-    <button onclick="inputNumber(7)">7</button>
-    <button onclick="inputNumber(8)">8</button>
-    <button onclick="inputNumber(9)">9</button>
-</div>
+            <button onclick="inputNumber(1)">1</button>
+            <button onclick="inputNumber(2)">2</button>
+            <button onclick="inputNumber(3)">3</button>
+            <button onclick="inputNumber(4)">4</button>
+            <button onclick="inputNumber(5)">5</button>
+            <button onclick="inputNumber(6)">6</button>
+            <button onclick="inputNumber(7)">7</button>
+            <button onclick="inputNumber(8)">8</button>
+            <button onclick="inputNumber(9)">9</button>
+        </div>
     </main>
 
     <script src="script.js"></script>
