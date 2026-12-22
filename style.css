@@ -73,10 +73,10 @@ p {
     background-color: #fff0bd;
 }
 
-/* 選択中のマスは優先して青色にする */
+/* 同じ数字のハイライトを選択色より優先 */
 
 .cell.selected.number-highlight {
-    background-color: #dbeafe;
+    background-color: #fff0bd;
 }
 
 /* =====================================
