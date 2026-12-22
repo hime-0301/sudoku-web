@@ -25,8 +25,7 @@ p {
     grid-template-rows: repeat(9, minmax(0, 1fr));
 
     width: min(100%, 450px);
-    aspect-ratio: 1 / 1;
-    height: auto;
+    height: min(450px, calc(100vw - 40px));
 
     margin: 20px auto;
 
@@ -39,6 +38,9 @@ p {
     display: flex;
     align-items: center;
     justify-content: center;
+
+    width: 100%;
+    height: 100%;
 
     min-width: 0;
     min-height: 0;
