@@ -1,38 +1,40 @@
-// 数独ゲームの基本設定
+// 数独の盤面
+const board = document.getElementById("game-board");
 
 let selectedCell = null;
-let highlightedNumber = null;
-let memoMode = false;
 
-// 盤面を更新する
-function refreshBoard() {
-    console.log("盤面を更新しました");
-}
+// 81マスを生成
+function createBoard() {
 
-// マスを選択する
-function selectCell(index) {
-    selectedCell = index;
-    refreshBoard();
-}
+    board.innerHTML = "";
 
-// 数字のハイライト
-function toggleNumberHighlight(number, fromCell = false) {
+    for (let i = 0; i < 81; i++) {
 
-    if (fromCell) {
-        highlightedNumber = number;
-    } else {
-        if (highlightedNumber === number) {
-            highlightedNumber = null;
-        } else {
-            highlightedNumber = number;
-        }
+        const cell = document.createElement("div");
+
+        cell.classList.add("cell");
+
+        cell.addEventListener("click", function() {
+            selectCell(i);
+        });
+
+        board.appendChild(cell);
     }
-
-    refreshBoard();
 }
 
-// メモ機能の切り替え
-function toggleMemoMode() {
-    memoMode = !memoMode;
-    console.log("メモモード:", memoMode);
+// マスを選択
+function selectCell(index) {
+
+    selectedCell = index;
+
+    const cells = document.querySelectorAll(".cell");
+
+    cells.forEach(cell => {
+        cell.classList.remove("selected");
+    });
+
+    cells[index].classList.add("selected");
 }
+
+// ゲーム開始
+createBoard();
