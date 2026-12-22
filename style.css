@@ -1,3 +1,10 @@
+/* =====================================
+   全体
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
 
 body {
     font-family: sans-serif;
@@ -27,7 +34,7 @@ p {
     grid-template-rows: repeat(9, minmax(0, 1fr));
 
     width: min(100%, 450px);
-    height: min(450px, calc(100vw - 40px));
+    aspect-ratio: 1 / 1;
 
     margin: 20px auto;
 
@@ -45,54 +52,21 @@ p {
     display: flex;
     align-items: center;
     justify-content: center;
+
     min-width: 0;
     min-height: 0;
 
-    background-color: white;
+    background-color: #ffffff;
 
     border: 1px solid #cccccc;
-    box-sizing: border-box;
 
     font-size: 20px;
     line-height: 1;
 
     cursor: pointer;
     user-select: none;
+    -webkit-user-select: none;
     touch-action: manipulation;
-}
-
-/* =====================================
-   初期数字と入力数字の区別
-===================================== */
-
-/* 最初から配置されている数字 */
-
-.cell.given .value-area {
-    color: #222222;
-    font-weight: bold;
-}
-
-/* 自分で入力した数字 */
-
-.cell.user-entry .value-area {
-    color: #2457a6;
-    font-weight: normal;
-}
-
-/* =====================================
-   選択・ハイライト
-===================================== */
-
-.cell.selected {
-    background-color: #dbeafe;
-}
-
-.cell.number-highlight {
-    background-color: #fff0bd;
-}
-
-.cell.selected.number-highlight {
-    background-color: #fff0bd;
 }
 
 /* =====================================
@@ -126,6 +100,27 @@ p {
     pointer-events: none;
 }
 
+/* 初期配置の数字 */
+
+.cell.given .value-area {
+    color: #222222;
+    font-weight: bold;
+}
+
+/* ユーザーが入力した正解 */
+
+.cell.correct-entry .value-area {
+    color: #2457a6;
+    font-weight: bold;
+}
+
+/* ユーザーが入力した不正解 */
+
+.cell.wrong-entry .value-area {
+    color: #c62828;
+    font-weight: bold;
+}
+
 /* =====================================
    メモ表示
 ===================================== */
@@ -148,6 +143,7 @@ p {
 
     font-size: clamp(5px, 1.8vw, 10px);
     line-height: 1;
+
     color: #2457a6;
 }
 
@@ -155,9 +151,10 @@ p {
    メモ切り替えボタン
 ===================================== */
 
-#memo-toggle {
+#memo-toggle,
+#clear-button {
     padding: 10px 24px;
-    margin: 5px auto;
+    margin: 5px;
 
     font-size: 16px;
     font-weight: bold;
@@ -165,8 +162,11 @@ p {
     border: 1px solid #cccccc;
     border-radius: 8px;
 
-    background-color: white;
+    background-color: #ffffff;
     color: #333333;
+
+    cursor: pointer;
+    touch-action: manipulation;
 }
 
 #memo-toggle.active {
@@ -176,20 +176,33 @@ p {
 }
 
 /* =====================================
+   正解数
+===================================== */
+
+#status {
+    margin: 12px auto;
+    font-size: 16px;
+    font-weight: bold;
+    color: #333333;
+}
+
+/* =====================================
    数字入力ボタン
 ===================================== */
 
 #number-pad {
     display: grid;
-    grid-template-columns: repeat(9, 1fr);
+    grid-template-columns: repeat(9, minmax(0, 1fr));
     gap: 4px;
 
     width: 100%;
     max-width: 450px;
+
     margin: 15px auto;
 }
 
 #number-pad button {
+    min-width: 0;
     padding: 12px 0;
 
     font-size: 20px;
@@ -198,6 +211,43 @@ p {
     border: none;
     border-radius: 6px;
 
-    background-color: white;
+    background-color: #ffffff;
     color: #2457a6;
+
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#number-pad button:active,
+#memo-toggle:active,
+#clear-button:active {
+    opacity: 0.7;
+}
+
+/* =====================================
+   スマートフォン対応
+===================================== */
+
+@media (max-width: 400px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .cell {
+        font-size: 17px;
+    }
+
+    .value-area {
+        font-size: 17px;
+    }
+
+    #number-pad {
+        gap: 3px;
+    }
+
+    #number-pad button {
+        font-size: 18px;
+        padding: 10px 0;
+    }
 }
