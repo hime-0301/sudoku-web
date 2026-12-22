@@ -1,3 +1,4 @@
+
 body {
     font-family: sans-serif;
     background-color: #f4f6fa;
@@ -20,12 +21,12 @@ p {
 #game-board {
     display: grid;
 
-    grid-template-columns: repeat(9, 1fr);
-    grid-template-rows: repeat(9, 1fr);
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(9, minmax(0, 1fr));
 
-    width: 100%;
-    max-width: 450px;
+    width: min(100%, 450px);
     aspect-ratio: 1 / 1;
+    height: auto;
 
     margin: 20px auto;
 
@@ -48,6 +49,7 @@ p {
     box-sizing: border-box;
 
     font-size: 20px;
+    line-height: 1;
 
     cursor: pointer;
     user-select: none;
