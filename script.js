@@ -32,6 +32,12 @@ const initialPuzzle = [
 ];
 
 // =====================================
+// 初期数字の固定状態
+// =====================================
+
+const fixedCells = Array(81).fill(false);
+
+// =====================================
 // 色の設定
 // =====================================
 
@@ -96,6 +102,9 @@ function loadPuzzle() {
 
             cellValues[index] =
                 value === "0" ? "" : Number(value);
+
+            // 初期数字があるマスを固定する
+            fixedCells[index] = value !== "0";
 
             renderCell(index);
         }
@@ -238,6 +247,11 @@ function inputNumber(number) {
         return;
     }
 
+    // 初期数字があるマスには入力できない
+    if (fixedCells[selectedCell]) {
+        return;
+    }
+
     if (memoMode) {
 
         const notes = cellNotes[selectedCell];
@@ -255,7 +269,6 @@ function inputNumber(number) {
         cellValues[selectedCell] = number;
 
         cellNotes[selectedCell].clear();
-
         highlightedNumber = number;
 
         renderCell(selectedCell);
@@ -274,6 +287,11 @@ function clearCell() {
         return;
     }
 
+    // 初期数字があるマスは消去できない
+    if (fixedCells[selectedCell]) {
+        return;
+    }
+
     if (memoMode) {
 
         cellNotes[selectedCell].clear();
@@ -287,7 +305,6 @@ function clearCell() {
         highlightedNumber = null;
 
         renderCell(selectedCell);
-
         updateHighlights();
     }
 }
@@ -313,7 +330,6 @@ function renderCell(index) {
 function renderNotes(index) {
 
     const cell = cellElements[index];
-
     const noteArea = cell.querySelector(".note-area");
 
     for (let number = 1; number <= 9; number++) {
