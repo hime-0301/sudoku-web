@@ -183,11 +183,15 @@ function clearCell() {
 
     if (memoMode) {
 
+        // メモモード：メモをすべて消去
+
         cellNotes[selectedCell].clear();
 
         renderNotes(selectedCell);
 
     } else {
+
+        // 通常モード：数字を消去
 
         cellValues[selectedCell] = "";
 
@@ -234,15 +238,6 @@ function renderNotes(index) {
             : "";
     }
 }
-
-// =====================================
-// 消去ボタンのクリック処理
-// =====================================
-
-document.getElementById("clear-button").addEventListener(
-    "click",
-    clearCell
-);
 
 // =====================================
 // ゲーム開始
