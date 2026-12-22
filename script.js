@@ -77,22 +77,24 @@ function selectCell(index) {
 
 function updateHighlights() {
 
-    cellElements.forEach((cell, index) => {
+    for (let i = 0; i < 81; i++) {
+
+        const cell = cellElements[i];
 
         cell.classList.remove("selected");
         cell.classList.remove("number-highlight");
 
-        if (index === selectedCell) {
+        if (i === selectedCell) {
             cell.classList.add("selected");
         }
 
         if (
             highlightedNumber !== null &&
-            cellValues[index] === highlightedNumber
+            cellValues[i] === highlightedNumber
         ) {
             cell.classList.add("number-highlight");
         }
-    });
+    }
 }
 
 // =====================================
@@ -142,9 +144,9 @@ function inputNumber(number) {
 
         cellNotes[selectedCell].clear();
 
-        renderCell(selectedCell);
-
         highlightedNumber = number;
+
+        renderCell(selectedCell);
 
         updateHighlights();
     }
