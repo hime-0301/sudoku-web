@@ -60,11 +60,15 @@ function selectCell(index) {
 
     selectedCell = index;
 
-    cellElements.forEach(cell => {
-        cell.classList.remove("selected");
-    });
+    const value = cellValues[index];
 
-    cellElements[index].classList.add("selected");
+    if (value === "") {
+        highlightedNumber = null;
+    } else {
+        highlightedNumber = value;
+    }
+
+    updateHighlights();
 }
 
 // =====================================
