@@ -63,3 +63,26 @@ p {
 .cell:nth-child(n+46):nth-child(-n+54) {
     border-bottom: 2px solid #222222;
 }
+/* 数字入力ボタン */
+#number-pad {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 4px;
+
+    width: 100%;
+    max-width: 450px;
+    margin: 15px auto;
+}
+
+#number-pad button {
+    padding: 12px 0;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: white;
+    color: #2457a6;
+}
