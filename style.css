@@ -19,7 +19,9 @@ p {
 /* 数独の盤面 */
 #game-board {
     display: grid;
+
     grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
 
     width: 100%;
     max-width: 450px;
@@ -36,6 +38,9 @@ p {
     display: flex;
     align-items: center;
     justify-content: center;
+
+    min-width: 0;
+    min-height: 0;
 
     background-color: white;
 
@@ -63,6 +68,7 @@ p {
 .cell:nth-child(n+46):nth-child(-n+54) {
     border-bottom: 2px solid #222222;
 }
+
 /* 数字入力ボタン */
 #number-pad {
     display: grid;
