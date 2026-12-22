@@ -17,8 +17,8 @@ const cellElements = [];
 // 色の設定
 // =====================================
 
-const COLOR_SELECTED = "#dbeafe";
-const COLOR_PEER = "#edf4ff";
+const COLOR_SELECTED = "#c8ddff";
+const COLOR_PEER = "#e3edff";
 const COLOR_HIGHLIGHT = "#fff0bd";
 const COLOR_NORMAL = "#ffffff";
 
