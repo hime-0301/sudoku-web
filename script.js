@@ -1,18 +1,17 @@
 
-// =====================================
-// 数独の盤面
-// =====================================
-
 const board = document.getElementById("game-board");
 
 let selectedCell = null;
 let memoMode = false;
 
-// 各マスのメモを保存する
 const cellNotes = Array.from(
     { length: 81 },
     () => new Set()
 );
+
+const cellValues = Array(81).fill("");
+
+const cellElements = [];
 
 // =====================================
 // 盤面の生成
@@ -21,13 +20,16 @@ const cellNotes = Array.from(
 function createBoard() {
 
     board.innerHTML = "";
+    cellElements.length = 0;
 
     for (let i = 0; i < 81; i++) {
 
         const cell = document.createElement("div");
         cell.classList.add("cell");
 
-        // メモ表示用の3×3エリア
+        const valueArea = document.createElement("div");
+        valueArea.classList.add("value-area");
+
         const noteArea = document.createElement("div");
         noteArea.classList.add("note-area");
 
@@ -35,18 +37,18 @@ function createBoard() {
             const note = document.createElement("span");
             note.classList.add("note");
             note.dataset.number = number;
-
             noteArea.appendChild(note);
         }
 
+        cell.appendChild(valueArea);
         cell.appendChild(noteArea);
 
-        // マスを選択
         cell.addEventListener("click", function() {
             selectCell(i);
         });
 
         board.appendChild(cell);
+        cellElements.push(cell);
     }
 }
 
@@ -58,17 +60,15 @@ function selectCell(index) {
 
     selectedCell = index;
 
-    const cells = document.querySelectorAll(".cell");
-
-    cells.forEach(cell => {
+    cellElements.forEach(cell => {
         cell.classList.remove("selected");
     });
 
-    cells[index].classList.add("selected");
+    cellElements[index].classList.add("selected");
 }
 
 // =====================================
-// メモモードの切り替え
+// メモモード
 // =====================================
 
 function toggleMemoMode() {
@@ -96,28 +96,40 @@ function inputNumber(number) {
         return;
     }
 
-    const cells = document.querySelectorAll(".cell");
-    const cell = cells[selectedCell];
-
     if (memoMode) {
 
-        // 同じ数字があれば削除、なければ追加
-        if (cellNotes[selectedCell].has(number)) {
-            cellNotes[selectedCell].delete(number);
+        const notes = cellNotes[selectedCell];
+
+        if (notes.has(number)) {
+            notes.delete(number);
         } else {
-            cellNotes[selectedCell].add(number);
+            notes.add(number);
         }
 
         renderNotes(selectedCell);
 
     } else {
 
-        // 通常入力
-        cell.textContent = number;
+        cellValues[selectedCell] = number;
 
-        // 通常入力したらメモを消去
         cellNotes[selectedCell].clear();
+
+        renderCell(selectedCell);
     }
+}
+
+// =====================================
+// マスの表示
+// =====================================
+
+function renderCell(index) {
+
+    const cell = cellElements[index];
+
+    cell.querySelector(".value-area").textContent =
+        cellValues[index];
+
+    renderNotes(index);
 }
 
 // =====================================
@@ -126,8 +138,7 @@ function inputNumber(number) {
 
 function renderNotes(index) {
 
-    const cells = document.querySelectorAll(".cell");
-    const cell = cells[index];
+    const cell = cellElements[index];
 
     const noteArea = cell.querySelector(".note-area");
 
@@ -137,11 +148,9 @@ function renderNotes(index) {
             `[data-number="${number}"]`
         );
 
-        if (cellNotes[index].has(number)) {
-            note.textContent = number;
-        } else {
-            note.textContent = "";
-        }
+        note.textContent = cellNotes[index].has(number)
+            ? number
+            : "";
     }
 }
 
