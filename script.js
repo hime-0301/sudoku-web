@@ -36,5 +36,17 @@ function selectCell(index) {
     cells[index].classList.add("selected");
 }
 
+// 数字を入力
+function inputNumber(number) {
+
+    if (selectedCell === null) {
+        return;
+    }
+
+    const cells = document.querySelectorAll(".cell");
+
+    cells[selectedCell].textContent = number;
+}
+
 // ゲーム開始
 createBoard();
