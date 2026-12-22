@@ -107,15 +107,10 @@ function updateHighlights() {
         }
 
         if (isHighlighted) {
-
             cell.style.backgroundColor = COLOR_HIGHLIGHT;
-
         } else if (isSelected) {
-
             cell.style.backgroundColor = COLOR_SELECTED;
-
         } else {
-
             cell.style.backgroundColor = COLOR_NORMAL;
         }
     }
@@ -239,6 +234,15 @@ function renderNotes(index) {
             : "";
     }
 }
+
+// =====================================
+// 消去ボタンのクリック処理
+// =====================================
+
+document.getElementById("clear-button").addEventListener(
+    "click",
+    clearCell
+);
 
 // =====================================
 // ゲーム開始
