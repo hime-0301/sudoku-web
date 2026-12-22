@@ -1,3 +1,4 @@
+
 const board = document.getElementById("game-board");
 
 let selectedCell = null;
@@ -12,6 +13,23 @@ const cellNotes = Array.from(
 const cellValues = Array(81).fill("");
 
 const cellElements = [];
+
+// =====================================
+// 最初の問題
+// 0 は空マス
+// =====================================
+
+const initialPuzzle = [
+    "530070000",
+    "600195000",
+    "098000060",
+    "800060003",
+    "400803001",
+    "700020006",
+    "060000280",
+    "000419005",
+    "000080079"
+];
 
 // =====================================
 // 色の設定
@@ -60,6 +78,27 @@ function createBoard() {
 
         board.appendChild(cell);
         cellElements.push(cell);
+    }
+}
+
+// =====================================
+// 初期配置の読み込み
+// =====================================
+
+function loadPuzzle() {
+
+    for (let row = 0; row < 9; row++) {
+
+        for (let col = 0; col < 9; col++) {
+
+            const index = row * 9 + col;
+            const value = initialPuzzle[row][col];
+
+            cellValues[index] =
+                value === "0" ? "" : Number(value);
+
+            renderCell(index);
+        }
     }
 }
 
@@ -147,9 +186,6 @@ function updateHighlights() {
         if (isHighlighted) {
             cell.classList.add("number-highlight");
         }
-
-        // 色の優先順位
-        // 黄色 ＞ 選択中の青 ＞ 周囲の薄い青 ＞ 白
 
         if (isHighlighted) {
 
@@ -240,15 +276,11 @@ function clearCell() {
 
     if (memoMode) {
 
-        // メモモード：メモをすべて消去
-
         cellNotes[selectedCell].clear();
 
         renderNotes(selectedCell);
 
     } else {
-
-        // 通常モード：数字を消去
 
         cellValues[selectedCell] = "";
 
@@ -301,3 +333,4 @@ function renderNotes(index) {
 // =====================================
 
 createBoard();
+loadPuzzle();
