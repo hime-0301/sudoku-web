@@ -1,3 +1,4 @@
+
 body {
     font-family: sans-serif;
     background-color: #f4f6fa;
@@ -44,7 +45,6 @@ p {
     display: flex;
     align-items: center;
     justify-content: center;
-
     min-width: 0;
     min-height: 0;
 
@@ -61,19 +61,35 @@ p {
     touch-action: manipulation;
 }
 
-/* 選択中のマス */
+/* =====================================
+   初期数字と入力数字の区別
+===================================== */
+
+/* 最初から配置されている数字 */
+
+.cell.given .value-area {
+    color: #222222;
+    font-weight: bold;
+}
+
+/* 自分で入力した数字 */
+
+.cell.user-entry .value-area {
+    color: #2457a6;
+    font-weight: normal;
+}
+
+/* =====================================
+   選択・ハイライト
+===================================== */
 
 .cell.selected {
     background-color: #dbeafe;
 }
 
-/* 同じ数字のハイライト */
-
 .cell.number-highlight {
     background-color: #fff0bd;
 }
-
-/* 同じ数字のハイライトを選択色より優先 */
 
 .cell.selected.number-highlight {
     background-color: #fff0bd;
@@ -132,7 +148,6 @@ p {
 
     font-size: clamp(5px, 1.8vw, 10px);
     line-height: 1;
-
     color: #2457a6;
 }
 
