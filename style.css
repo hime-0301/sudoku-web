@@ -15,3 +15,51 @@ h1 {
 p {
     color: #666666;
 }
+
+/* 数独の盤面 */
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+
+    width: 100%;
+    max-width: 450px;
+    aspect-ratio: 1 / 1;
+
+    margin: 20px auto;
+
+    border: 2px solid #222222;
+    box-sizing: border-box;
+}
+
+/* 各マス */
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: white;
+
+    border: 1px solid #cccccc;
+    box-sizing: border-box;
+
+    font-size: 20px;
+
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+/* 選択中のマス */
+.cell.selected {
+    background-color: #dbeafe;
+}
+
+/* 3×3の境界線 */
+.cell:nth-child(3n) {
+    border-right: 2px solid #222222;
+}
+
+.cell:nth-child(n+19):nth-child(-n+27),
+.cell:nth-child(n+46):nth-child(-n+54) {
+    border-bottom: 2px solid #222222;
+}
