@@ -18,6 +18,7 @@ const cellElements = [];
 // =====================================
 
 const COLOR_SELECTED = "#dbeafe";
+const COLOR_PEER = "#edf4ff";
 const COLOR_HIGHLIGHT = "#fff0bd";
 const COLOR_NORMAL = "#ffffff";
 
@@ -42,9 +43,11 @@ function createBoard() {
         noteArea.classList.add("note-area");
 
         for (let number = 1; number <= 9; number++) {
+
             const note = document.createElement("span");
             note.classList.add("note");
             note.dataset.number = number;
+
             noteArea.appendChild(note);
         }
 
@@ -85,14 +88,49 @@ function selectCell(index) {
 
 function updateHighlights() {
 
+    let selectedRow = null;
+    let selectedCol = null;
+    let selectedBlockRow = null;
+    let selectedBlockCol = null;
+
+    if (selectedCell !== null) {
+
+        selectedRow = Math.floor(selectedCell / 9);
+        selectedCol = selectedCell % 9;
+
+        selectedBlockRow = Math.floor(selectedRow / 3);
+        selectedBlockCol = Math.floor(selectedCol / 3);
+    }
+
     for (let i = 0; i < 81; i++) {
 
         const cell = cellElements[i];
 
         cell.classList.remove("selected");
         cell.classList.remove("number-highlight");
+        cell.classList.remove("peer-highlight");
+
+        const row = Math.floor(i / 9);
+        const col = i % 9;
 
         const isSelected = i === selectedCell;
+
+        const isSameRow =
+            selectedCell !== null &&
+            row === selectedRow;
+
+        const isSameCol =
+            selectedCell !== null &&
+            col === selectedCol;
+
+        const isSameBlock =
+            selectedCell !== null &&
+            Math.floor(row / 3) === selectedBlockRow &&
+            Math.floor(col / 3) === selectedBlockCol;
+
+        const isPeer =
+            !isSelected &&
+            (isSameRow || isSameCol || isSameBlock);
 
         const isHighlighted =
             highlightedNumber !== null &&
@@ -102,15 +140,31 @@ function updateHighlights() {
             cell.classList.add("selected");
         }
 
+        if (isPeer) {
+            cell.classList.add("peer-highlight");
+        }
+
         if (isHighlighted) {
             cell.classList.add("number-highlight");
         }
 
+        // 色の優先順位
+        // 黄色 ＞ 選択中の青 ＞ 周囲の薄い青 ＞ 白
+
         if (isHighlighted) {
+
             cell.style.backgroundColor = COLOR_HIGHLIGHT;
+
         } else if (isSelected) {
+
             cell.style.backgroundColor = COLOR_SELECTED;
+
+        } else if (isPeer) {
+
+            cell.style.backgroundColor = COLOR_PEER;
+
         } else {
+
             cell.style.backgroundColor = COLOR_NORMAL;
         }
     }
@@ -127,9 +181,12 @@ function toggleMemoMode() {
     const button = document.getElementById("memo-toggle");
 
     if (memoMode) {
+
         button.textContent = "メモ：ON";
         button.classList.add("active");
+
     } else {
+
         button.textContent = "メモ：OFF";
         button.classList.remove("active");
     }
