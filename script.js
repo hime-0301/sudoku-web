@@ -106,8 +106,6 @@ function updateHighlights() {
             cell.classList.add("number-highlight");
         }
 
-        // 数字のハイライトを最優先する
-
         if (isHighlighted) {
 
             cell.style.backgroundColor = COLOR_HIGHLIGHT;
@@ -171,6 +169,34 @@ function inputNumber(number) {
         cellNotes[selectedCell].clear();
 
         highlightedNumber = number;
+
+        renderCell(selectedCell);
+
+        updateHighlights();
+    }
+}
+
+// =====================================
+// 消去
+// =====================================
+
+function clearCell() {
+
+    if (selectedCell === null) {
+        return;
+    }
+
+    if (memoMode) {
+
+        cellNotes[selectedCell].clear();
+
+        renderNotes(selectedCell);
+
+    } else {
+
+        cellValues[selectedCell] = "";
+
+        highlightedNumber = null;
 
         renderCell(selectedCell);
 
